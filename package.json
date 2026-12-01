@@ -1,6 +1,6 @@
 {
   "name": "cloth-pull-refresh",
-  "version": "0.1.0-alpha.0",
+  "version": "0.1.0",
   "description": "React 3D hand + cloth-wrinkle pull-to-refresh component with Canvas sequence painter, Rive state machine adapter, automatic scroll-parent detection, and zero external CSS.",
   "keywords": [
     "3d-hand",

@@ -1,6 +1,6 @@
 # cloth-pull-refresh
 
-[![npm prerelease](https://img.shields.io/npm/v/cloth-pull-refresh/alpha?label=npm%40alpha&color=cb3837)](https://www.npmjs.com/package/cloth-pull-refresh)
+[![npm version](https://img.shields.io/npm/v/cloth-pull-refresh?color=cb3837)](https://www.npmjs.com/package/cloth-pull-refresh)
 [![CI](https://github.com/JsonLee12138/cloth-pull-refresh/actions/workflows/ci.yml/badge.svg)](https://github.com/JsonLee12138/cloth-pull-refresh/actions/workflows/ci.yml)
 [![Storybook Live Demo](https://img.shields.io/badge/Storybook-Live%20Demo-ff4785?logo=storybook&logoColor=white)](https://cloth-pull-refresh.pages.dev)
 [![License: MIT](https://img.shields.io/badge/License-MIT-blue.svg)](./LICENSE)
@@ -9,6 +9,16 @@
 Interactive **React 3D hand + cloth-wrinkle pull-to-refresh** component with a built-in pre-decoded Canvas 2D sequence painter, optional Rive state machine adapter, automatic nearest scroll-parent detection, and **zero external CSS**.
 
 ## Live Demo
+
+<p align="center">
+  <a href="https://cloth-pull-refresh.pages.dev">
+    <img
+      src="https://raw.githubusercontent.com/JsonLee12138/cloth-pull-refresh/main/docs/demo.gif"
+      alt="cloth-pull-refresh mobile showcase demo"
+      width="320"
+    />
+  </a>
+</p>
 
 - **Interactive Storybook & Bilingual Docs (EN / 中文)**: [https://cloth-pull-refresh.pages.dev](https://cloth-pull-refresh.pages.dev)
 
@@ -25,7 +35,7 @@ Interactive **React 3D hand + cloth-wrinkle pull-to-refresh** component with a b
 ## Installation
 
 ```bash
-pnpm add cloth-pull-refresh@alpha
+pnpm add cloth-pull-refresh
 ```
 
 Optional Rive backend:
