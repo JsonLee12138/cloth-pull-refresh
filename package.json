@@ -1,0 +1,84 @@
+{
+  "name": "cloth-pull-refresh",
+  "version": "0.1.0-alpha.0",
+  "description": "React 3D hand + cloth-wrinkle pull-to-refresh component with Canvas sequence painter, Rive state machine adapter, automatic scroll-parent detection, and zero external CSS.",
+  "keywords": [
+    "3d-hand",
+    "canvas",
+    "cloth",
+    "cloth-animation",
+    "micro-interaction",
+    "mobile-ui",
+    "pull-refresh",
+    "pull-to-refresh",
+    "react",
+    "react-component",
+    "rive",
+    "spring-physics",
+    "storybook",
+    "touch-gesture",
+    "typescript"
+  ],
+  "homepage": "https://cloth-pull-refresh.pages.dev",
+  "bugs": {
+    "url": "https://github.com/JsonLee12138/cloth-pull-refresh/issues"
+  },
+  "license": "MIT",
+  "author": "JsonLee12138 <lijunsong2@gmail.com>",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/JsonLee12138/cloth-pull-refresh.git"
+  },
+  "files": [
+    "dist"
+  ],
+  "type": "module",
+  "sideEffects": false,
+  "exports": {
+    ".": "./dist/index.mjs",
+    "./package.json": "./package.json"
+  },
+  "publishConfig": {
+    "access": "public"
+  },
+  "scripts": {
+    "build": "vp pack",
+    "pack:watch": "vp pack --watch",
+    "storybook": "storybook dev -p 6006",
+    "build-storybook": "storybook build",
+    "test": "vp test",
+    "check": "vp check",
+    "prepublishOnly": "vp run build"
+  },
+  "devDependencies": {
+    "@storybook/addon-docs": "11.0.0-rc.3",
+    "@storybook/react-vite": "11.0.0-rc.3",
+    "@testing-library/react": "^16.3.3",
+    "@types/node": "^26.6.5",
+    "@types/react": "^19.3.3",
+    "@types/react-dom": "^19.3.0",
+    "@typescript/native": "npm:typescript@^7.0.2",
+    "@vitejs/plugin-react": "^6.3.0",
+    "happy-dom": "^21.0.4",
+    "react": "^19.3.1",
+    "react-dom": "^19.3.1",
+    "sharp": "^0.34.5",
+    "storybook": "11.0.0-rc.3",
+    "typescript": "npm:@typescript/typescript6@^6.0.2",
+    "vite-plus": "1.8.0"
+  },
+  "peerDependencies": {
+    "@rive-app/canvas": ">=2.0.0",
+    "react": ">=18.0.0",
+    "react-dom": ">=18.0.0"
+  },
+  "peerDependenciesMeta": {
+    "@rive-app/canvas": {
+      "optional": true
+    }
+  },
+  "engines": {
+    "node": ">=20.19.0"
+  },
+  "packageManager": "pnpm@12.23.0"
+}

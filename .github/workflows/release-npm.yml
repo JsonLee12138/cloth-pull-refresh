@@ -1,0 +1,80 @@
+name: Release npm
+
+on:
+  push:
+    tags:
+      - "v*"
+
+jobs:
+  publish:
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+      id-token: write
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v6.0.2
+
+      - name: Setup pnpm
+        uses: pnpm/action-setup@v4
+
+      - name: Setup Node.js
+        uses: actions/setup-node@v6
+        with:
+          node-version: "24"
+          registry-url: https://registry.npmjs.org/
+          cache: pnpm
+
+      - name: Install dependencies
+        run: pnpm install --frozen-lockfile
+
+      - name: Verify tag matches package.json version
+        run: |
+          PKG_VERSION="$(node -p "require('./package.json').version")"
+          if [ "v${PKG_VERSION}" != "${GITHUB_REF_NAME}" ]; then
+            echo "Tag ${GITHUB_REF_NAME} does not match package.json version v${PKG_VERSION}"
+            exit 1
+          fi
+
+      - name: Format & lint check
+        run: pnpm check
+
+      - name: Run tests
+        run: pnpm test
+
+      - name: Build package
+        run: pnpm build
+
+      - name: Publish to npm
+        run: |
+          PKG_VERSION="$(node -p "require('./package.json').version")"
+          if echo "$PKG_VERSION" | grep -q '-'; then
+            PRERELEASE_CHANNEL="$(echo "$PKG_VERSION" | sed -E 's/^[^-]+-([a-zA-Z]+).*/\1/')"
+            NPM_TAG="${PRERELEASE_CHANNEL:-next}"
+            echo "Publishing prerelease ${PKG_VERSION} with dist-tag '${NPM_TAG}'..."
+            npm publish --provenance --access public --tag "$NPM_TAG"
+          else
+            echo "Publishing stable ${PKG_VERSION} to 'latest'..."
+            npm publish --provenance --access public
+          fi
+
+  github-release:
+    needs: publish
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v6.0.2
+
+      - name: Create GitHub Release
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          if echo "${GITHUB_REF_NAME}" | grep -q '-'; then
+            gh release create "${GITHUB_REF_NAME}" --generate-notes --prerelease
+          else
+            gh release create "${GITHUB_REF_NAME}" --generate-notes
+          fi
